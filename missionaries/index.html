@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gilbert Arizona Stake Missionaries &mdash; Gilbert Arizona Stake</title>
+<meta name="robots" content="noindex, nofollow">
+
+<!--
+  ONE LINE TO EDIT: the TARGET in the script at the bottom.
+
+  There is deliberately NO <meta http-equiv="refresh"> here. A meta refresh
+  needs the address written a second time, which means two places to edit
+  and one of them eventually going stale and sending people somewhere wrong,
+  quietly. It also fires before any JavaScript can check anything, which
+  would defeat the placeholder guard below.
+
+  Do NOT replace this with a framed or "masked" redirect. Wrapping the
+  destination in a frame to keep this domain in the address bar breaks the
+  Google sign-in.
+-->
+
+<style>
+  :root{--paper:#f7f5ef;--panel:#fffdfa;--ink:#29323a;--soft:#646b71;
+        --faint:#8b8f91;--rule:#dfdbd0;--sage:#5b8c6e}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);
+       font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+       display:flex;align-items:center;justify-content:center;padding:24px}
+  .card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;
+        padding:30px 34px;max-width:450px;text-align:center}
+  h1{font:500 21px/1.3 Georgia,serif;margin:0 0 6px;letter-spacing:-.01em}
+  .sub{color:var(--faint);font-size:11px;letter-spacing:.13em;
+       text-transform:uppercase;margin:0 0 20px}
+  p{color:var(--soft);margin:0 0 16px}
+  a.go{display:inline-block;background:var(--sage);color:#fff;text-decoration:none;
+       border-radius:8px;padding:11px 22px;font-weight:600;font-size:14px}
+  a.go:hover{background:#4a7558}
+  .dots{display:inline-block;width:1.2em;text-align:left}
+  .note{border-radius:8px;padding:12px 14px;font-size:13px;text-align:left;
+        margin:0 0 16px}
+  .err{display:none;background:#fbeceb;border:1px solid #e6c3bf;color:#8a3f37}
+  .nojs{background:#fdf6e6;border:1px solid #e3d2a8;color:#79591e}
+  .back{display:block;margin-top:18px;font-size:12.5px;color:var(--faint)}
+  footer{margin-top:22px;padding-top:16px;border-top:1px solid var(--rule);
+         color:var(--faint);font-size:11.5px;line-height:1.5}
+  @media(prefers-reduced-motion:reduce){.dots{display:none}}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Gilbert Arizona Stake Missionaries</h1>
+  <p class="sub">Gilbert Arizona Stake</p>
+
+  <div class="note err" id="err">
+    <strong>This link isn't finished.</strong><br>
+    The destination address hasn't been filled in yet. Please let the
+    maintainer know.
+  </div>
+
+  <noscript>
+    <div class="note nojs">
+      <strong>JavaScript is turned off in this browser.</strong><br>
+      This tool needs it to run, so switching it on &mdash; or opening the link in
+      a different browser &mdash; is the fix.
+    </div>
+  </noscript>
+
+  <p id="msg">Opening<span class="dots" id="dots">&hellip;</span></p>
+  <p id="linkwrap"><a class="go" id="link" href="#">Continue</a></p>
+
+  <a class="back" href="/">All stake tools</a>
+
+  <footer>
+    You'll be asked to sign in with the Google account your access is
+    registered to. Not an official product of The Church of Jesus Christ of
+    Latter-day Saints.
+  </footer>
+</div>
+
+<script>
+  // ===================================================================
+  // EDIT THIS ONE LINE. For an Apps Script tool it must end in /exec —
+  // the /dev URL only works for the script's owner.
+  // ===================================================================
+  var TARGET = 'PASTE_THE_URL_HERE';
+  // ===================================================================
+
+  (function () {
+    var link = document.getElementById('link');
+
+    // Refuse to redirect with the placeholder still in place. A clear
+    // message beats a bounce to nonsense that reads as "it's broken."
+    if (TARGET.indexOf('https://') !== 0) {
+      document.getElementById('err').style.display = 'block';
+      document.getElementById('msg').style.display = 'none';
+      document.getElementById('linkwrap').style.display = 'none';
+      return;
+    }
+
+    // Carry over anything after the domain so deep links survive.
+    var search = window.location.search;
+    var dest = TARGET +
+      (search ? (TARGET.indexOf('?') === -1 ? search : '&' + search.slice(1)) : '') +
+      window.location.hash;
+
+    link.href = dest;   // set first, so the visible link works if the
+                        // redirect below is slow or blocked
+
+    var dots = document.getElementById('dots'), n = 0;
+    var tick = setInterval(function () {
+      n = (n + 1) % 4;
+      dots.textContent = new Array(n + 1).join('.');
+    }, 350);
+
+    // replace(), not href: this page must not sit in the history, or
+    // pressing Back from the tool bounces straight forward again and the
+    // viewer is stuck in a loop.
+    setTimeout(function () {
+      clearInterval(tick);
+      window.location.replace(dest);
+    }, 60);
+  })();
+</script>
+
+</body>
+</html>
