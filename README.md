@@ -16,6 +16,7 @@ Maintained by Eliott Reynolds, Assistant Stake Clerk — Membership.
 | `agenda/` | → SPM Agenda |
 | `calling/` | → Calling Builder |
 | `missionaries/` | → Gilbert Arizona Stake Missionaries |
+| `temple/` | → Temple Tracker |
 
 ## Changing where a tool points
 
